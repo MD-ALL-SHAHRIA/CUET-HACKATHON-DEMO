@@ -1,0 +1,33 @@
+name: Hackathon CI Pipeline 🚀
+
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+   
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Build User Service Docker Image 🐳
+      run: |
+        cd user-service/api
+        docker build -t user-service:test .
+    
+    
+    - name: Build Order Service Docker Image 📦
+      run: |
+        cd order-service/api
+        docker build -t order-service:test .
+
+ 
+    - name: Notify Success ✅
+      run: echo "Build Successful! Ready for Deploy."
